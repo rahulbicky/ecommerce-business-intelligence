@@ -8,8 +8,18 @@ __pycache__/
 .venv/
 venv/
 
-# Data (raw CSVs are large / may contain sensitive data — keep out of git)
+# Data & local test artifacts
 data/*.csv
+logs/
+*.db
+*.pbix
+*.backup.pbix
+dashboards_backup_pbip/
+dashboards_backup_pbip_v2/
+dashboards_backup_pbip_v3/
+dashboards_backup_pbip_working/
+dashboards_backup_pbip_release/
+dashboards/**/.pbi/localSettings.json
 
 # OS / editor
 .DS_Store

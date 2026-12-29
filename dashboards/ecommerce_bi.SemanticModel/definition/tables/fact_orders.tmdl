@@ -1,0 +1,149 @@
+table fact_orders
+	lineageTag: 8794e15c-d8d7-5a31-9012-1458704a0244
+
+	column order_id
+		dataType: string
+		lineageTag: f08aa25c-1f3b-5454-81d9-55094e774cd1
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 5ff02c5f-20df-56a5-b6ce-182512b65991
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: bf729af3-21f5-5850-a514-d73dda70c9f5
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column order_date_key
+		dataType: dateTime
+		lineageTag: 9e4b0081-6b6e-50dd-9cde-38ee83a174d5
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column order_status
+		dataType: string
+		lineageTag: 47944676-9fcd-565c-921d-0a4eaf84aa72
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column is_valid_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 63dad6d2-5952-5cdc-a35a-00306c704cf9
+		summarizeBy: none
+		sourceColumn: is_valid_order
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		lineageTag: d295156e-9f84-54c7-ba47-44499b947b89
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+	column order_approved_at
+		dataType: dateTime
+		lineageTag: 9c90f037-e67f-56a1-93b0-4421b6fbd02e
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+	column delivered_customer_date
+		dataType: dateTime
+		lineageTag: 89866fc5-8e4c-5be0-8c3a-2046bc999eb3
+		summarizeBy: none
+		sourceColumn: delivered_customer_date
+
+	column estimated_delivery_date
+		dataType: dateTime
+		lineageTag: a35a3e3e-c341-58e1-a84b-62b19330f6fc
+		summarizeBy: none
+		sourceColumn: estimated_delivery_date
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 6734bbca-bc29-59fd-b19f-ec54c4205782
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	column is_late_delivery
+		dataType: int64
+		formatString: 0
+		lineageTag: 15196af2-aadd-56a2-8a01-245cc28b4b19
+		summarizeBy: none
+		sourceColumn: is_late_delivery
+
+	column item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5faa84a6-32a5-5e78-85d7-41ebc29991d6
+		summarizeBy: none
+		sourceColumn: item_count
+
+	column items_subtotal
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 98cf4d79-126f-52a7-b38b-b50aa5b41ce5
+		summarizeBy: sum
+		sourceColumn: items_subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_total
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 897073a7-7ff6-5ad8-b8c1-648c0b456715
+		summarizeBy: sum
+		sourceColumn: freight_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_order_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d075cdc2-1d8a-5c49-b651-f8df8e2b182c
+		summarizeBy: sum
+		sourceColumn: gross_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_payment_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: acb01632-f220-52c4-b82a-415f774f76e5
+		summarizeBy: sum
+		sourceColumn: total_payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 300e3416-c024-57f3-b322-439418e3fd77
+		summarizeBy: none
+		sourceColumn: max_installments
+
+	column payment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 018f8804-91e6-5d8b-ba3f-069540a113a7
+		summarizeBy: none
+		sourceColumn: payment_count
+
+	column primary_payment_type
+		dataType: string
+		lineageTag: 4255e21c-1a4f-5a67-bfa2-9ef465a3919c
+		summarizeBy: none
+		sourceColumn: primary_payment_type
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM fact_orders"])
+				in
+				    Source
+

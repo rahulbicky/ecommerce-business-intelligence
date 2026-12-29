@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Measures","dim_customers","dim_date","dim_products","dim_sellers","fact_orders","fact_order_items","payments","vw_bi_rfm_customers","vw_bi_cohort_retention"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table dim_customers
+ref table dim_date
+ref table dim_products
+ref table dim_sellers
+ref table fact_orders
+ref table fact_order_items
+ref table payments
+ref table vw_bi_rfm_customers
+ref table vw_bi_cohort_retention
+
+ref cultureInfo en-US
+

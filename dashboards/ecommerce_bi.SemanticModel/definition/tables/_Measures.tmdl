@@ -1,0 +1,148 @@
+table _Measures
+	lineageTag: 540c69a2-7125-5624-a221-184941b1f224
+
+	measure 'Total Revenue' = CALCULATE(SUM(fact_orders[total_payment_value]), fact_orders[is_valid_order] = 1)
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: 43c24bd2-cca2-51cf-bb3e-36899c50a7dd
+
+	measure 'Total Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[is_valid_order] = 1)
+		formatString: #,##0
+		lineageTag: ab182575-430c-57de-a239-6a318f8082aa
+
+	measure 'Unique Customers' = CALCULATE(DISTINCTCOUNT(fact_orders[customer_unique_id]), fact_orders[is_valid_order] = 1)
+		formatString: #,##0
+		lineageTag: e270b782-def6-58b3-85b1-fec2ebc0e8b6
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: cd1d92d5-a0f8-5d9a-b4de-e8247edd752f
+
+	measure 'Total Products Sold' = CALCULATE(COUNTROWS(fact_order_items), fact_order_items[is_valid_order] = 1)
+		formatString: #,##0
+		lineageTag: c30ce18f-30ab-5448-aaba-b916b1a8c451
+
+	measure 'Total Sellers' = CALCULATE(DISTINCTCOUNT(fact_order_items[seller_id]), fact_order_items[is_valid_order] = 1)
+		formatString: #,##0
+		lineageTag: 9515b5cf-7941-5dbe-b16c-7c5b3c48ae7b
+
+	measure 'Monthly Revenue' = [Total Revenue]
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: 30bc72b6-4a49-5798-a46f-434cbb478ae4
+
+	measure 'Monthly Orders' = [Total Orders]
+		formatString: #,##0
+		lineageTag: c170821d-6635-56fc-a554-a82776291734
+
+	measure 'MoM Revenue Growth' =
+			VAR PrevMonthRev = CALCULATE([Total Revenue], DATEADD(dim_date[date_key], -1, MONTH))
+			RETURN DIVIDE([Total Revenue] - PrevMonthRev, PrevMonthRev, BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d4791394-ccc9-5859-b21a-313476675d38
+
+	measure 'Equivalent-Period YoY Revenue Growth' =
+			VAR SelectedMaxDate = MAX(dim_date[date_key])
+			VAR TargetYear = YEAR(SelectedMaxDate)
+			VAR PrevYear = TargetYear - 1
+			VAR CutoffMonth = MONTH(SelectedMaxDate)
+			VAR CutoffDay = DAY(SelectedMaxDate)
+			VAR CurrYearRev =
+			    CALCULATE(
+			        [Total Revenue],
+			        FILTER(
+			            ALL(dim_date),
+			            dim_date[year_num] = TargetYear
+			                && dim_date[date_key] <= DATE(TargetYear, CutoffMonth, CutoffDay)
+			        )
+			    )
+			VAR PrevYearRev =
+			    CALCULATE(
+			        [Total Revenue],
+			        FILTER(
+			            ALL(dim_date),
+			            dim_date[year_num] = PrevYear
+			                && dim_date[date_key] <= DATE(PrevYear, CutoffMonth, CutoffDay)
+			        )
+			    )
+			RETURN DIVIDE(CurrYearRev - PrevYearRev, PrevYearRev, BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e0831fe-f0dc-5a23-a127-d98fbcf95390
+
+	measure 'Repeat Customers' = COUNTROWS(FILTER(VALUES(fact_orders[customer_unique_id]), CALCULATE([Total Orders]) > 1))
+		formatString: #,##0
+		lineageTag: c01a2988-f6d4-5715-be21-fc61c8638a24
+
+	measure 'Repeat Purchase Rate' = DIVIDE([Repeat Customers], [Unique Customers], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d0607806-2dda-52cb-9900-3e1cecbee7c4
+
+	measure 'Customer Lifetime Value' = DIVIDE([Total Revenue], [Unique Customers], 0)
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: dec61ae4-07df-568a-8065-20ffe560013e
+
+	measure 'Customer Retention Rate' = DIVIDE(AVERAGE(vw_bi_cohort_retention[retention_pct]), 100, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 72a0d2af-12fd-5b21-88c8-99a274c0a441
+
+	measure 'Installment Order Percentage' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_orders), fact_orders[is_valid_order] = 1, fact_orders[max_installments] > 1),
+			    CALCULATE(COUNTROWS(fact_orders), fact_orders[is_valid_order] = 1, fact_orders[payment_count] > 0),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cc243e1c-5507-5853-8b1b-8bece5d720be
+
+	measure 'Average Delivery Days' = CALCULATE(AVERAGE(fact_orders[delivery_days]), fact_orders[is_valid_order] = 1, NOT(ISBLANK(fact_orders[delivery_days])))
+		formatString: 0.00
+		lineageTag: 8e335b53-5934-584c-a2b2-5362df5a485a
+
+	measure 'Late Delivery Rate' =
+			DIVIDE(
+			    CALCULATE(SUM(fact_orders[is_late_delivery]), fact_orders[is_valid_order] = 1, NOT(ISBLANK(fact_orders[delivery_days]))),
+			    CALCULATE(COUNTROWS(fact_orders), fact_orders[is_valid_order] = 1, NOT(ISBLANK(fact_orders[delivery_days]))),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7abb69c2-b645-53db-ad55-e37f4506b909
+
+	measure 'On-Time Delivery Rate' = 1 - [Late Delivery Rate]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b06e81a7-1a85-5058-84cb-0f7ea8d75e6e
+
+	measure 'Allocated Item Revenue' = CALCULATE(SUM(fact_order_items[allocated_payment_value]), fact_order_items[is_valid_order] = 1)
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: 6f63e271-1c33-5250-a6fa-d22e3ff895a9
+
+	measure 'Revenue by Product Category' = [Allocated Item Revenue]
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: d92c8726-862b-5958-bd8c-6ce5003bb782
+
+	measure 'Revenue by Seller' = [Allocated Item Revenue]
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: 4e7c1ec7-2a8f-587d-aa18-2ec0ab226672
+
+	measure 'Revenue by Payment Method' = CALCULATE(SUM(payments[payment_value]), fact_orders[is_valid_order] = 1)
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: 43983499-be05-585f-81c4-382f37134991
+
+	measure 'RFM Customers' = DISTINCTCOUNT(vw_bi_rfm_customers[customer_unique_id])
+		formatString: #,##0
+		lineageTag: 03f95f76-c905-52f5-8c79-b2714815bce9
+
+	measure 'Cohort Retention %' = DIVIDE(AVERAGE(vw_bi_cohort_retention[retention_pct]), 100, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 29efc34b-6d5e-52b8-ba54-e241863dd891
+
+	measure 'Total Freight' = CALCULATE(SUM(fact_order_items[freight_value]), fact_order_items[is_valid_order] = 1)
+		formatString: "R$"#,##0.00;-"R$"#,##0.00;"R$"#,##0.00
+		lineageTag: cb581f9e-57d7-5981-8e31-af63f19621eb
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+

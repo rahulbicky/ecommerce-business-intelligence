@@ -1,0 +1,47 @@
+table vw_bi_cohort_retention
+	lineageTag: ba8f972b-d50b-5f94-b032-f3a919a06a72
+
+	column cohort_month
+		dataType: string
+		lineageTag: 939fc2b3-194a-5034-9eea-9de92126a62a
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column cohort_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 006bc285-58e0-5b98-8831-edba44a701da
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+	column months_since_first
+		dataType: int64
+		formatString: 0
+		lineageTag: c46b3d0c-da27-5796-9eb3-055ff8b2fe5d
+		summarizeBy: none
+		sourceColumn: months_since_first
+
+	column active_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 85cfbdaf-cffe-5df2-bf09-b3c478abd10e
+		summarizeBy: none
+		sourceColumn: active_customers
+
+	column retention_pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 14b21901-ac8a-51e4-9b3e-d15a8f4b27f9
+		summarizeBy: sum
+		sourceColumn: retention_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_bi_cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM vw_bi_cohort_retention"])
+				in
+				    Source
+

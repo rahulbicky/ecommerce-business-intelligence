@@ -1,21 +1,24 @@
-# Data
+# Dataset Download & Placement Instructions
 
-This folder is where the raw CSV files live locally. They are **not** committed to
-the repository (see `.gitignore`) since the dataset is large and may be subject to
-its own license/distribution terms.
+This repository does **not** commit raw CSV files (see `.gitignore`).
 
-Place the following files here before running `scripts/load_csv_to_mysql.py`:
+## Official Dataset Source
 
-| File | Description |
-|---|---|
-| `customers.csv` | Customer ID, city, state |
-| `orders.csv` | Order ID, customer ID, purchase/delivery timestamps, order status |
-| `order_items.csv` | Order ID, product ID, seller ID, price, freight value |
-| `products.csv` | Product ID, category, dimensions/weight |
-| `sellers.csv` | Seller ID, city, state |
-| `payments.csv` | Order ID, payment type, installments, payment value |
-| `delivery.csv` | Order ID, delivery status/dates |
+- **Dataset:** Brazilian E-Commerce Public Dataset by Olist
+- **Official Source:** [Kaggle — Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-This project was built against a Brazilian e-commerce style dataset (Olist-style schema).
-If you're using a different source, just make sure the column names referenced in
-`sql/queries.sql` match (or adjust the queries accordingly).
+## Supported Filenames
+
+Place the downloaded CSVs in `data/`. The ETL pipeline (`scripts/load_csv_to_mysql.py`) automatically discovers **either** the official Kaggle Olist filenames or the simplified names:
+
+| Logical Table | Simplified Filename | Official Olist Filename | Required? |
+|---|---|---|---|
+| `customers` | `customers.csv` | `olist_customers_dataset.csv` | Yes |
+| `orders` | `orders.csv` | `olist_orders_dataset.csv` | Yes |
+| `order_items` | `order_items.csv` | `olist_order_items_dataset.csv` | Yes |
+| `products` | `products.csv` | `olist_products_dataset.csv` | Yes |
+| `sellers` | `sellers.csv` | `olist_sellers_dataset.csv` | Yes |
+| `payments` | `payments.csv` | `olist_order_payments_dataset.csv` | Yes |
+| `delivery` | `delivery.csv` | *(derived from `orders` if omitted)* | Optional |
+
+> **Column Normalization:** `scripts/load_csv_to_mysql.py` automatically maps Olist's `product_category_name` $\rightarrow$ `product_category`, `product_name_lenght` $\rightarrow$ `product_name_length`, and `product_description_lenght` $\rightarrow$ `product_description_length`.

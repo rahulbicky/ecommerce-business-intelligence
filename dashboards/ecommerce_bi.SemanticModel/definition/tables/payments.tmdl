@@ -1,0 +1,46 @@
+table payments
+	lineageTag: c8779167-e31b-535d-9fe7-5255d8f5420c
+
+	column order_id
+		dataType: string
+		lineageTag: d86484d3-ba0d-5f8d-9272-b063feb99ae5
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: c6f7e56f-ff2a-5433-9b68-0c5c7847ac82
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column payment_type
+		dataType: string
+		lineageTag: fe8edda8-18bd-5480-af41-40f71cbc41fb
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a502350-81c7-5640-96f3-ede653d97d95
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column payment_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8cafb300-1c0e-549d-b0f8-bfc9c1c5a213
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition payments = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM payments"])
+				in
+				    Source
+

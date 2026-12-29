@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p2_tbl_top",
+  "position": {
+    "x": 800,
+    "y": 458,
+    "z": 2000,
+    "height": 246,
+    "width": 460
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_bi_rfm_customers"
+                    }
+                  },
+                  "Property": "customer_unique_id"
+                }
+              },
+              "queryRef": "vw_bi_rfm_customers.customer_unique_id",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_bi_rfm_customers"
+                    }
+                  },
+                  "Property": "frequency"
+                }
+              },
+              "queryRef": "vw_bi_rfm_customers.frequency",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_bi_rfm_customers"
+                    }
+                  },
+                  "Property": "monetary"
+                }
+              },
+              "queryRef": "vw_bi_rfm_customers.monetary",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_bi_rfm_customers"
+                    }
+                  },
+                  "Property": "rfm_segment"
+                }
+              },
+              "queryRef": "vw_bi_rfm_customers.rfm_segment",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Customer Purchasing Behaviour'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+table fact_order_items
+	lineageTag: 009713ed-33fc-50a5-8dd1-ce4aca83e9b7
+
+	column order_id
+		dataType: string
+		lineageTag: 44e20034-2b52-5de5-a74f-71bf6fa25c0b
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 523c259b-63bd-5ae9-bd58-0a141e889fd5
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column product_id
+		dataType: string
+		lineageTag: 83cf82e0-87bc-5217-89ee-8156c730ffae
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column seller_id
+		dataType: string
+		lineageTag: 86cac4f5-41b8-5bcf-9d75-d23479ed797d
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column customer_id
+		dataType: string
+		lineageTag: f1628542-8767-5293-b437-dbeb5c516d81
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 385a6a52-3059-5a08-93ee-18a603111085
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column order_date_key
+		dataType: dateTime
+		lineageTag: 1dc24703-4cfe-5bf7-af11-c58f83e35fd6
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column order_status
+		dataType: string
+		lineageTag: bd01d2ca-15a9-5639-b114-e69694c26784
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column is_valid_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 405e122c-5757-5aa3-a524-9007822d2fe7
+		summarizeBy: none
+		sourceColumn: is_valid_order
+
+	column shipping_limit_date
+		dataType: dateTime
+		lineageTag: 3e84b461-8b39-53cd-980c-3597f8f58737
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+	column price
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7cc6ef36-e2c7-5acb-94a8-da2f8ba85f50
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6aae1698-537b-5efe-a882-40835c155847
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_gross_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 272cf3bc-8115-571c-8157-6dee7501530f
+		summarizeBy: sum
+		sourceColumn: item_gross_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column allocated_payment_value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 255b6b03-0d5f-563d-8356-3f58d79459c6
+		summarizeBy: sum
+		sourceColumn: allocated_payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM fact_order_items"])
+				in
+				    Source
+

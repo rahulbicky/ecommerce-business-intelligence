@@ -1,0 +1,41 @@
+table dim_customers
+	lineageTag: aef5ac7f-4508-52cd-8cd9-eab746608aad
+
+	column customer_id
+		dataType: string
+		lineageTag: da2c3871-8215-5ad0-a221-ea6b0cbdaeb3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: f7363d28-67cb-5912-b5d7-25dbf49661ef
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: d4d11ef8-476c-5534-84b5-7b25109eda1c
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+	column customer_city
+		dataType: string
+		lineageTag: 01294145-cd66-5520-b117-1846344bfb64
+		summarizeBy: none
+		sourceColumn: customer_city
+
+	column customer_state
+		dataType: string
+		lineageTag: b065c78a-d647-5ade-9a0d-e3ce18b92a10
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM dim_customers"])
+				in
+				    Source
+

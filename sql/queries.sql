@@ -1,9 +1,17 @@
 -- ============================================================================
--- E-Commerce SQL Analytics — Query Bank
--- Database: MySQL
--- Tables: customers, orders, order_items, products, sellers, payments, delivery
+-- E-Commerce Intelligence Platform — Core 15 Business Queries (Fixed)
+-- Dialect: MySQL 8.0+
+-- Prerequisites: sql/schema.sql and sql/warehouse.sql must be applied.
+--
+-- Consistent Business Definitions:
+--   - Valid / Completed Order : order_status NOT IN ('canceled', 'unavailable')
+--   - Order Revenue           : SUM(payments.payment_value) at order_id grain
+--   - Item-Level Revenue      : fact_order_items.allocated_payment_value
+--                               (prevents multi-item payment double-counting)
+--   - Unique Customer         : customer_unique_id
 -- ============================================================================
 
+USE ecommerce;
 
 -- ============================================================================
 -- BASIC QUERIES
@@ -11,180 +19,226 @@
 
 -- 1. List all unique cities where customers are located
 SELECT DISTINCT customer_city
-FROM customers;
+FROM dim_customers
+ORDER BY customer_city;
 
 
--- 2. Count the number of orders placed in 2017
+-- 2. Count the number of valid orders placed in 2017
 SELECT COUNT(order_id) AS orders_2017
-FROM orders
-WHERE YEAR(order_purchase_timestamp) = 2017;
+FROM fact_orders
+WHERE is_valid_order = 1
+  AND YEAR(order_purchase_timestamp) = 2017;
 
 
--- 3. Find the total sales per category
-SELECT UPPER(products.product_category) AS category,
-       ROUND(SUM(payments.payment_value), 2) AS sales
-FROM products
-JOIN order_items ON products.product_id = order_items.product_id
-JOIN payments ON payments.order_id = order_items.order_id
-GROUP BY category;
+-- 3. Find the total sales per category (grain-safe: uses allocated item payments)
+SELECT p.product_category                       AS category,
+       ROUND(SUM(foi.allocated_payment_value), 2) AS sales
+FROM fact_order_items foi
+JOIN dim_products p ON foi.product_id = p.product_id
+WHERE foi.is_valid_order = 1
+GROUP BY p.product_category
+ORDER BY sales DESC;
 
 
--- 4. Calculate the percentage of orders that were paid in installments
-SELECT (SUM(CASE WHEN payment_installments >= 1 THEN 1 ELSE 0 END) / COUNT(*)) * 100
-       AS pct_paid_in_installments
-FROM payments;
+-- 4. Calculate the percentage of valid orders paid in multiple installments (> 1)
+SELECT ROUND(
+           (SUM(CASE WHEN max_installments > 1 THEN 1 ELSE 0 END)
+            / NULLIF(COUNT(*), 0)) * 100,
+           2
+       ) AS pct_paid_in_installments
+FROM fact_orders
+WHERE is_valid_order = 1
+  AND payment_count > 0;
 
 
--- 5. Count the number of customers from each state
-SELECT customer_state, COUNT(customer_id) AS customer_count
-FROM customers
+-- 5. Count the number of unique customers and order-customer records from each state
+SELECT customer_state,
+       COUNT(DISTINCT customer_unique_id) AS unique_customers,
+       COUNT(customer_id)                 AS customer_records
+FROM dim_customers
 GROUP BY customer_state
-ORDER BY customer_count DESC;
+ORDER BY unique_customers DESC;
 
 
 -- ============================================================================
 -- INTERMEDIATE QUERIES
 -- ============================================================================
 
--- 1. Calculate the number of orders per month in 2018
-SELECT MONTHNAME(order_purchase_timestamp) AS month_name,
-       COUNT(order_id) AS order_count
-FROM orders
-WHERE YEAR(order_purchase_timestamp) = 2018
-GROUP BY month_name;
+-- 1. Calculate the number of valid orders per month in 2018 (chronological)
+SELECT MONTH(order_purchase_timestamp)     AS month_num,
+       MONTHNAME(order_purchase_timestamp) AS month_name,
+       COUNT(order_id)                     AS order_count
+FROM fact_orders
+WHERE is_valid_order = 1
+  AND YEAR(order_purchase_timestamp) = 2018
+GROUP BY MONTH(order_purchase_timestamp), MONTHNAME(order_purchase_timestamp)
+ORDER BY month_num;
 
 
--- 2. Find the average number of products per order, grouped by customer city
-WITH count_per_order AS (
-    SELECT orders.order_id, orders.customer_id, COUNT(order_items.order_id) AS oc
-    FROM orders
-    JOIN order_items ON orders.order_id = order_items.order_id
-    GROUP BY orders.order_id, orders.customer_id
-)
-SELECT customers.customer_city, ROUND(AVG(count_per_order.oc), 2) AS average_orders
-FROM customers
-JOIN count_per_order ON customers.customer_id = count_per_order.customer_id
-GROUP BY customers.customer_city
-ORDER BY average_orders DESC;
+-- 2. Find the average number of products per valid order, grouped by customer city
+SELECT c.customer_city,
+       ROUND(AVG(fo.item_count), 2) AS avg_products_per_order
+FROM fact_orders fo
+JOIN dim_customers c ON fo.customer_id = c.customer_id
+WHERE fo.is_valid_order = 1
+  AND fo.item_count > 0
+GROUP BY c.customer_city
+ORDER BY avg_products_per_order DESC;
 
 
 -- 3. Calculate the percentage of total revenue contributed by each product category
-SELECT UPPER(products.product_category) AS category,
-       ROUND((SUM(payments.payment_value) / (SELECT SUM(payment_value) FROM payments)) * 100, 2)
-       AS revenue_pct
-FROM products
-JOIN order_items ON products.product_id = order_items.product_id
-JOIN payments ON payments.order_id = order_items.order_id
-GROUP BY category
+WITH total_valid_item_revenue AS (
+    SELECT COALESCE(SUM(allocated_payment_value), 0) AS total_rev
+    FROM fact_order_items
+    WHERE is_valid_order = 1
+)
+SELECT p.product_category AS category,
+       ROUND(
+           (SUM(foi.allocated_payment_value) / NULLIF(t.total_rev, 0)) * 100,
+           2
+       ) AS revenue_pct
+FROM fact_order_items foi
+JOIN dim_products p ON foi.product_id = p.product_id
+CROSS JOIN total_valid_item_revenue t
+WHERE foi.is_valid_order = 1
+GROUP BY p.product_category, t.total_rev
 ORDER BY revenue_pct DESC;
 
 
--- 4. Identify the correlation between product price and the number of times a product has
---    been purchased (aggregated in SQL, correlation coefficient computed in Python with NumPy)
-SELECT products.product_category,
-       COUNT(order_items.product_id) AS order_count,
-       ROUND(AVG(order_items.price), 2) AS avg_price
-FROM products
-JOIN order_items ON products.product_id = order_items.product_id
-GROUP BY products.product_category;
+-- 4. Product price vs. purchase frequency by category (correlation computed in Python)
+SELECT p.product_category,
+       COUNT(*)                    AS order_item_count,
+       ROUND(AVG(foi.price), 2)    AS avg_price
+FROM fact_order_items foi
+JOIN dim_products p ON foi.product_id = p.product_id
+WHERE foi.is_valid_order = 1
+GROUP BY p.product_category
+ORDER BY order_item_count DESC;
 
 
--- 5. Calculate the total revenue generated by each seller, and rank them by revenue
-SELECT *, DENSE_RANK() OVER (ORDER BY revenue DESC) AS revenue_rank
-FROM (
-    SELECT order_items.seller_id, SUM(payments.payment_value) AS revenue
-    FROM order_items
-    JOIN payments ON order_items.order_id = payments.order_id
-    GROUP BY order_items.seller_id
-) AS seller_revenue;
+-- 5. Calculate total revenue generated by each seller and rank them (grain-safe)
+WITH seller_revenue AS (
+    SELECT seller_id,
+           ROUND(SUM(allocated_payment_value), 2) AS revenue
+    FROM fact_order_items
+    WHERE is_valid_order = 1
+    GROUP BY seller_id
+)
+SELECT seller_id,
+       revenue,
+       DENSE_RANK() OVER (ORDER BY revenue DESC) AS revenue_rank
+FROM seller_revenue;
 
 
 -- ============================================================================
 -- ADVANCED QUERIES
 -- ============================================================================
 
--- 1. Calculate the moving average of order values for each customer over their order history
-SELECT customer_id, order_purchase_timestamp, payment,
-       AVG(payment) OVER (
-           PARTITION BY customer_id
-           ORDER BY order_purchase_timestamp
-           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+-- 1. Moving average of order values (3-order window) per unique customer
+SELECT customer_unique_id,
+       order_id,
+       order_purchase_timestamp,
+       total_payment_value AS payment,
+       ROUND(
+           AVG(total_payment_value) OVER (
+               PARTITION BY customer_unique_id
+               ORDER BY order_purchase_timestamp, order_id
+               ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+           ),
+           2
        ) AS moving_avg
-FROM (
-    SELECT orders.customer_id, orders.order_purchase_timestamp,
-           payments.payment_value AS payment
-    FROM payments
-    JOIN orders ON payments.order_id = orders.order_id
-) AS order_payments;
+FROM fact_orders
+WHERE is_valid_order = 1;
 
 
--- 2. Calculate the cumulative sales per month for each year
-SELECT years, months, payment,
-       SUM(payment) OVER (ORDER BY years, months) AS cumulative_sales
-FROM (
-    SELECT YEAR(orders.order_purchase_timestamp) AS years,
-           MONTH(orders.order_purchase_timestamp) AS months,
-           ROUND(SUM(payments.payment_value), 2) AS payment
-    FROM orders
-    JOIN payments ON orders.order_id = payments.order_id
-    GROUP BY years, months
-    ORDER BY years, months
-) AS monthly_sales;
-
-
--- 3. Calculate the year-over-year growth rate of total sales
-WITH yearly_sales AS (
-    SELECT YEAR(orders.order_purchase_timestamp) AS years,
-           ROUND(SUM(payments.payment_value), 2) AS payment
-    FROM orders
-    JOIN payments ON orders.order_id = payments.order_id
-    GROUP BY years
-    ORDER BY years
+-- 2. Cumulative monthly sales (YTD, partitioned per year)
+WITH monthly_sales AS (
+    SELECT YEAR(order_purchase_timestamp)  AS years,
+           MONTH(order_purchase_timestamp) AS months,
+           ROUND(SUM(total_payment_value), 2) AS payment
+    FROM fact_orders
+    WHERE is_valid_order = 1
+    GROUP BY YEAR(order_purchase_timestamp), MONTH(order_purchase_timestamp)
 )
 SELECT years,
-       ROUND(((payment - LAG(payment, 1) OVER (ORDER BY years))
-              / LAG(payment, 1) OVER (ORDER BY years)) * 100, 2) AS yoy_growth_pct
-FROM yearly_sales;
+       months,
+       payment,
+       ROUND(
+           SUM(payment) OVER (
+               PARTITION BY years
+               ORDER BY months
+           ),
+           2
+       ) AS cumulative_ytd_sales
+FROM monthly_sales
+ORDER BY years, months;
 
 
--- 4. Calculate the retention rate of customers, defined as the percentage of customers who
---    make another purchase within 6 months of their first purchase
+-- 3. Year-over-year (YoY) growth rate of total valid sales
+WITH yearly_sales AS (
+    SELECT YEAR(order_purchase_timestamp)     AS years,
+           ROUND(SUM(total_payment_value), 2) AS payment
+    FROM fact_orders
+    WHERE is_valid_order = 1
+    GROUP BY YEAR(order_purchase_timestamp)
+)
+SELECT years,
+       payment,
+       ROUND(
+           ((payment - LAG(payment, 1) OVER (ORDER BY years))
+            / NULLIF(LAG(payment, 1) OVER (ORDER BY years), 0)) * 100,
+           2
+       ) AS yoy_growth_pct
+FROM yearly_sales
+ORDER BY years;
+
+
+-- 4. 6-month customer retention rate (using customer_unique_id & valid orders)
 WITH first_orders AS (
-    SELECT customers.customer_id,
-           MIN(orders.order_purchase_timestamp) AS first_order
-    FROM customers
-    JOIN orders ON customers.customer_id = orders.customer_id
-    GROUP BY customers.customer_id
+    SELECT customer_unique_id,
+           MIN(order_purchase_timestamp) AS first_order
+    FROM fact_orders
+    WHERE is_valid_order = 1
+    GROUP BY customer_unique_id
 ),
 repeat_orders AS (
-    SELECT first_orders.customer_id,
-           COUNT(DISTINCT orders.order_purchase_timestamp) AS next_order_count
-    FROM first_orders
-    JOIN orders
-        ON orders.customer_id = first_orders.customer_id
-        AND orders.order_purchase_timestamp > first_orders.first_order
-        AND orders.order_purchase_timestamp < DATE_ADD(first_orders.first_order, INTERVAL 6 MONTH)
-    GROUP BY first_orders.customer_id
+    SELECT DISTINCT fo.customer_unique_id
+    FROM first_orders f
+    JOIN fact_orders fo
+      ON fo.customer_unique_id = f.customer_unique_id
+     AND fo.is_valid_order = 1
+     AND fo.order_purchase_timestamp > f.first_order
+     AND fo.order_purchase_timestamp < DATE_ADD(f.first_order, INTERVAL 6 MONTH)
 )
 SELECT ROUND(
-    (COUNT(DISTINCT repeat_orders.customer_id) / COUNT(DISTINCT first_orders.customer_id)) * 100, 2
-) AS retention_rate_pct
-FROM first_orders
-LEFT JOIN repeat_orders ON first_orders.customer_id = repeat_orders.customer_id;
+           (COUNT(DISTINCT r.customer_unique_id)
+            / NULLIF(COUNT(DISTINCT f.customer_unique_id), 0)) * 100,
+           2
+       ) AS retention_rate_pct
+FROM first_orders f
+LEFT JOIN repeat_orders r ON f.customer_unique_id = r.customer_unique_id;
 
 
--- 5. Identify the top 3 customers who spent the most money in each year
-SELECT years, customer_id, payment, d_rank
-FROM (
-    SELECT YEAR(orders.order_purchase_timestamp) AS years,
-           orders.customer_id,
-           SUM(payments.payment_value) AS payment,
+-- 5. Top 3 unique customers who spent the most money in each year
+WITH customer_yearly_spend AS (
+    SELECT YEAR(order_purchase_timestamp)     AS years,
+           customer_unique_id,
+           ROUND(SUM(total_payment_value), 2) AS payment
+    FROM fact_orders
+    WHERE is_valid_order = 1
+    GROUP BY YEAR(order_purchase_timestamp), customer_unique_id
+),
+ranked_customers AS (
+    SELECT years,
+           customer_unique_id,
+           payment,
            DENSE_RANK() OVER (
-               PARTITION BY YEAR(orders.order_purchase_timestamp)
-               ORDER BY SUM(payments.payment_value) DESC
+               PARTITION BY years
+               ORDER BY payment DESC
            ) AS d_rank
-    FROM orders
-    JOIN payments ON payments.order_id = orders.order_id
-    GROUP BY YEAR(orders.order_purchase_timestamp), orders.customer_id
-) AS ranked_customers
-WHERE d_rank <= 3;
+    FROM customer_yearly_spend
+)
+SELECT years, customer_unique_id, payment, d_rank
+FROM ranked_customers
+WHERE d_rank <= 3
+ORDER BY years, d_rank;

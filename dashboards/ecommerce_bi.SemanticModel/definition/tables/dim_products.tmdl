@@ -1,0 +1,72 @@
+table dim_products
+	lineageTag: b8dce95b-f8d3-502f-8efc-a5f6fab694c8
+
+	column product_id
+		dataType: string
+		lineageTag: a4337c1b-c5ee-5c3b-8f8b-6161612656aa
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_category
+		dataType: string
+		lineageTag: f5d51849-e2bd-5ac7-949f-caa4a10e443a
+		summarizeBy: none
+		sourceColumn: product_category
+
+	column product_name_length
+		dataType: int64
+		formatString: 0
+		lineageTag: b645f7f3-ad7d-513d-bd25-252bd7515010
+		summarizeBy: none
+		sourceColumn: product_name_length
+
+	column product_description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 7224108d-0d9b-5e39-8fd8-4068e929ce62
+		summarizeBy: none
+		sourceColumn: product_description_length
+
+	column product_photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: a3360b9a-0b6c-5159-917c-b7d8a38e23ca
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+	column product_weight_g
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2fa319b2-ce26-5fa2-9c0b-a2aa280d857a
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	column product_length_cm
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7dca3847-342b-5dd8-913b-daf44253eea7
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+	column product_height_cm
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9ee04723-c496-5db2-b8dd-e6d6d983f589
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+	column product_width_cm
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8b6af6f7-56d0-5aa3-924f-e1b382c1f2fe
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM dim_products"])
+				in
+				    Source
+

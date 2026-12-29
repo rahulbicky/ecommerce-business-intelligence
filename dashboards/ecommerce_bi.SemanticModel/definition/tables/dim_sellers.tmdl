@@ -1,0 +1,35 @@
+table dim_sellers
+	lineageTag: db6cbd93-6a81-536e-9238-01eb581a0bc0
+
+	column seller_id
+		dataType: string
+		lineageTag: 7a6a8a52-920d-58df-a4b0-5b2e408fc09e
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: e8156bac-703b-57ac-b156-11594ecca05d
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+	column seller_city
+		dataType: string
+		lineageTag: f26e8180-5b26-5dc0-972a-f9df77acb835
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		lineageTag: 60f35d34-4370-5d6d-b83e-1704648bdea0
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	partition dim_sellers = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM dim_sellers"])
+				in
+				    Source
+

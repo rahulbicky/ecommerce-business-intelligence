@@ -1,0 +1,80 @@
+table dim_date
+	lineageTag: ca664a1b-3cdd-51a2-aac6-25cbd5b8ce97
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: b1940f57-f894-5d70-8c37-3b65aa2406dd
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 324b794b-0390-585c-9fa4-9b884c8f7915
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: d00d2dd9-500a-5c6d-9371-1bc8d6f84a27
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: c67e9324-76b6-53c0-99cc-9274ba5d874e
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: e0fe0318-d55e-5a7f-b567-e6b82c35edab
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column year_month_str
+		dataType: string
+		lineageTag: 92f01281-ff13-5d2d-becc-62ee20447b68
+		summarizeBy: none
+		sourceColumn: year_month_str
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: d9676dd1-331b-5a44-8fff-5cead58d2c13
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 685b2a10-5c07-56fa-b738-e088b6800af1
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		lineageTag: 16909810-6d92-561d-b1c3-65f31db320a8
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e186c25-94f6-569c-9a23-fa01d855fa90
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM dim_date"])
+				in
+				    Source
+

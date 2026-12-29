@@ -1,0 +1,73 @@
+table vw_bi_rfm_customers
+	lineageTag: 1810aac3-f30b-53e3-94ff-b847c2d51dca
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 832a6e94-3b33-5bd6-a8c0-bb9858906de0
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8da56dad-4521-54f6-8198-e606e3e5b0c0
+		summarizeBy: none
+		sourceColumn: recency_days
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 316b8e06-dec2-50ba-8e96-0a5d47f65765
+		summarizeBy: none
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a36870f6-3dd9-5fce-96a8-e1daa024dae4
+		summarizeBy: sum
+		sourceColumn: monetary
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_score
+		dataType: double
+		formatString: 0
+		lineageTag: 089cc0cb-a864-5dc1-b190-48afa18f5602
+		summarizeBy: sum
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column f_score
+		dataType: double
+		formatString: 0
+		lineageTag: 2545b461-eed5-56be-b4c6-c07599392ffe
+		summarizeBy: sum
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: double
+		formatString: 0
+		lineageTag: b79bd210-8898-5bfe-8144-0f127e1e3796
+		summarizeBy: sum
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 59bbf236-a320-5691-b351-0744b13c1242
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	partition vw_bi_rfm_customers = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "ecommerce", [Query="SELECT * FROM vw_bi_rfm_customers"])
+				in
+				    Source
+
