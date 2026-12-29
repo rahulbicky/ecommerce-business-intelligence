@@ -20,6 +20,8 @@ dashboards_backup_pbip_v3/
 dashboards_backup_pbip_working/
 dashboards_backup_pbip_release/
 dashboards/**/.pbi/localSettings.json
+dashboards/**/.pbi/cache.abf
+**/.pbi/cache.abf
 
 # OS / editor
 .DS_Store
