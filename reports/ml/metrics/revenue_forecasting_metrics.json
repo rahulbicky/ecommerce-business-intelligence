@@ -1,0 +1,88 @@
+{
+  "usable_window": {
+    "start": "2017-01-05",
+    "end": "2018-08-31",
+    "days": 604
+  },
+  "train_range": {
+    "start": "2017-01-05",
+    "end": "2018-07-31",
+    "days": 573
+  },
+  "test_range": {
+    "start": "2018-08-01",
+    "end": "2018-08-31",
+    "days": 31
+  },
+  "best_model": "MovingAverage_7D",
+  "model_metrics": [
+    {
+      "model_name": "MovingAverage_7D",
+      "mae": 15375.42,
+      "rmse": 20143.26,
+      "mape": null,
+      "wape": 47.8122,
+      "smape": 55.9864,
+      "is_best": 1
+    },
+    {
+      "model_name": "SeasonalNaive_7D",
+      "mae": 14295.01,
+      "rmse": 20297.63,
+      "mape": null,
+      "wape": 44.4525,
+      "smape": 53.0143,
+      "is_best": 0
+    },
+    {
+      "model_name": "SARIMAX(1,1,1)(1,1,1,7)",
+      "mae": 15346.32,
+      "rmse": 21679.07,
+      "mape": null,
+      "wape": 47.7217,
+      "smape": 54.0365,
+      "is_best": 0
+    },
+    {
+      "model_name": "HoltWinters_7D",
+      "mae": 15642.41,
+      "rmse": 21944.05,
+      "mape": null,
+      "wape": 48.6425,
+      "smape": 54.5517,
+      "is_best": 0
+    },
+    {
+      "model_name": "Naive",
+      "mae": 21835.84,
+      "rmse": 27765.87,
+      "mape": null,
+      "wape": 67.9019,
+      "smape": 64.4878,
+      "is_best": 0
+    }
+  ],
+  "rolling_origin_summary": {
+    "SARIMAX(1,1,1)(1,1,1,7)": {
+      "mae": 10349.75,
+      "rmse": 13416.7,
+      "wape": 31.56,
+      "smape": 34.41
+    },
+    "SeasonalNaive_7D": {
+      "mae": 11469.76,
+      "rmse": 14312.36,
+      "wape": 34.81,
+      "smape": 39.74
+    }
+  },
+  "forecast_30d_total": 141588.3,
+  "forecast_90d_total": 424764.9,
+  "limitations": "Olist spans 2016-09 to 2018-10 with sparse launch months in 2016 and an abrupt order drop after 2018-08-31. Forecasts are conditioned on the active 2017-01-05..2018-08-31 window and project post-2018-08-31 historical continuation, not current live sales.",
+  "charts": [
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\forecast_historical_trend.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\forecast_actual_vs_predicted.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\forecast_model_comparison.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\forecast_30d_90d.png"
+  ]
+}

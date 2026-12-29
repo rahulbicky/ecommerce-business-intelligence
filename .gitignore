@@ -23,6 +23,10 @@ dashboards/**/.pbi/localSettings.json
 dashboards/**/.pbi/cache.abf
 **/.pbi/cache.abf
 
+# ML model binaries (regenerated via python -m ml.train_all)
+models/*.joblib
+models/*.pkl
+
 # OS / editor
 .DS_Store
 .vscode/

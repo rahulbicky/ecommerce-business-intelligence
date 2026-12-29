@@ -1,0 +1,134 @@
+{
+  "customers_processed": 94990,
+  "selected_k": 3,
+  "silhouette_score": 0.4021,
+  "davies_bouldin_index": 0.8745,
+  "pca_explained_variance_ratio": [
+    0.3886,
+    0.333
+  ],
+  "k_evaluation": [
+    {
+      "k": 2,
+      "inertia": 193525.98,
+      "silhouette_score": 0.7078,
+      "davies_bouldin_index": 0.4756
+    },
+    {
+      "k": 3,
+      "inertia": 130937.69,
+      "silhouette_score": 0.4021,
+      "davies_bouldin_index": 0.8745
+    },
+    {
+      "k": 4,
+      "inertia": 84537.7,
+      "silhouette_score": 0.3924,
+      "davies_bouldin_index": 0.7614
+    },
+    {
+      "k": 5,
+      "inertia": 69797.19,
+      "silhouette_score": 0.3592,
+      "davies_bouldin_index": 0.82
+    },
+    {
+      "k": 6,
+      "inertia": 59649.82,
+      "silhouette_score": 0.3563,
+      "davies_bouldin_index": 0.7976
+    },
+    {
+      "k": 7,
+      "inertia": 52103.29,
+      "silhouette_score": 0.3553,
+      "davies_bouldin_index": 0.8098
+    },
+    {
+      "k": 8,
+      "inertia": 46312.25,
+      "silhouette_score": 0.3492,
+      "davies_bouldin_index": 0.8311
+    },
+    {
+      "k": 9,
+      "inertia": 41462.33,
+      "silhouette_score": 0.3495,
+      "davies_bouldin_index": 0.8479
+    },
+    {
+      "k": 10,
+      "inertia": 37115.77,
+      "silhouette_score": 0.3408,
+      "davies_bouldin_index": 0.8254
+    }
+  ],
+  "segment_summary": [
+    {
+      "cluster_id": 0,
+      "segment_label": "At-Risk Customers",
+      "customer_count": 68588,
+      "avg_recency_days": 305.63,
+      "avg_frequency": 1.0,
+      "avg_monetary": 158.48,
+      "total_revenue": 10869867.12,
+      "customer_share_pct": 72.21,
+      "recommendation": "Trigger win-back campaigns highlighting top-rated products in prior categories."
+    },
+    {
+      "cluster_id": 1,
+      "segment_label": "Loyal Customers",
+      "customer_count": 2888,
+      "avg_recency_days": 226.38,
+      "avg_frequency": 2.11,
+      "avg_monetary": 308.36,
+      "total_revenue": 890534.12,
+      "customer_share_pct": 3.04,
+      "recommendation": "Cross-sell complementary categories and offer repeat-buyer bundles."
+    },
+    {
+      "cluster_id": 2,
+      "segment_label": "High-Value Customers",
+      "customer_count": 23514,
+      "avg_recency_days": 63.76,
+      "avg_frequency": 1.0,
+      "avg_monetary": 169.21,
+      "total_revenue": 3978735.77,
+      "customer_share_pct": 24.75,
+      "recommendation": "Nurture for second purchase via personalized post-delivery follow-ups."
+    }
+  ],
+  "sql_rfm_comparison": {
+    "At Risk": {
+      "At-Risk Customers": 36966,
+      "High-Value Customers": 0,
+      "Loyal Customers": 1030
+    },
+    "Champions": {
+      "At-Risk Customers": 0,
+      "High-Value Customers": 0,
+      "Loyal Customers": 1013
+    },
+    "Hibernating / Low Engagement": {
+      "At-Risk Customers": 3532,
+      "High-Value Customers": 0,
+      "Loyal Customers": 0
+    },
+    "Loyal Customers": {
+      "At-Risk Customers": 17140,
+      "High-Value Customers": 0,
+      "Loyal Customers": 845
+    },
+    "Recent Customers": {
+      "At-Risk Customers": 10950,
+      "High-Value Customers": 23514,
+      "Loyal Customers": 0
+    }
+  },
+  "charts": [
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\segmentation_elbow.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\segmentation_silhouette.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\segmentation_pca_clusters.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\segmentation_distribution.png"
+  ]
+}

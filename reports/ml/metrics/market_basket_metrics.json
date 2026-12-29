@@ -1,0 +1,74 @@
+{
+  "transactions_analyzed": 98199,
+  "multi_item_row_orders": 9761,
+  "multi_item_row_pct": 9.94,
+  "multi_distinct_category_orders": 785,
+  "multi_distinct_category_pct": 0.8,
+  "multi_distinct_product_orders": 3231,
+  "multi_distinct_product_pct": 3.29,
+  "category_frequent_itemsets": 89,
+  "category_association_rules": 1,
+  "product_frequent_itemsets": 4196,
+  "product_association_rules": 39,
+  "heldout_evaluation": {
+    "heldout_baskets": 157,
+    "hit_rate_at_5": 0.0
+  },
+  "sample_recommendations": [
+    {
+      "level": "category",
+      "source_item": "HOME_CONFORT",
+      "rank_order": 1,
+      "recommended_item": "BED_BATH_TABLE",
+      "score_type": "association_rule",
+      "support": 0.000438,
+      "confidence": 0.108312,
+      "lift": 1.1316
+    },
+    {
+      "level": "product",
+      "source_item": "99a4788cb24856965c36a24e339b6058",
+      "rank_order": 1,
+      "recommended_item": "35afc973633aaeb6b877ff57b2793310",
+      "score_type": "association_rule",
+      "support": 0.000295,
+      "confidence": 0.062232,
+      "lift": 39.1737
+    },
+    {
+      "level": "product",
+      "source_item": "422879e10f46682990de24d770e7f83d",
+      "rank_order": 1,
+      "recommended_item": "389d119b48cf3043d311335e499d9c6b",
+      "score_type": "association_rule",
+      "support": 0.000112,
+      "confidence": 0.03125,
+      "lift": 9.8991
+    },
+    {
+      "level": "product",
+      "source_item": "389d119b48cf3043d311335e499d9c6b",
+      "rank_order": 1,
+      "recommended_item": "53759a2ecddad2bb87a079a1f1519f73",
+      "score_type": "association_rule",
+      "support": 9.2e-05,
+      "confidence": 0.029032,
+      "lift": 9.9336
+    },
+    {
+      "level": "product",
+      "source_item": "389d119b48cf3043d311335e499d9c6b",
+      "rank_order": 2,
+      "recommended_item": "422879e10f46682990de24d770e7f83d",
+      "score_type": "association_rule",
+      "support": 0.000112,
+      "confidence": 0.035484,
+      "lift": 9.8991
+    }
+  ],
+  "charts": [
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\basket_support_vs_confidence.png",
+    "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\basket_top_lift_rules.png"
+  ],
+  "methodology_note": "Association-rule recommendations capture order-level co-occurrence (non-personalized market basket cross-selling), unlike personalized collaborative filtering which requires dense repeat-user purchase matrices."
+}
