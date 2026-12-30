@@ -68,7 +68,7 @@ def fetch_ml_results(topic: str = "all", conn: Optional[Any] = None) -> Dict[str
     queries = {
         "segmentation": "SELECT cluster_id, segment_label, customer_count, customer_share_pct, avg_recency_days, avg_frequency, avg_monetary, total_revenue, recommendation FROM ml_customer_segment_summary ORDER BY customer_count DESC LIMIT 20",
         "forecast_metrics": "SELECT model_name, granularity, mae, rmse, wape, smape, is_best, train_start, train_end, test_start, test_end FROM ml_forecast_metrics ORDER BY rmse ASC LIMIT 20",
-        "forecast_30d": "SELECT forecast_date, model_name, predicted_revenue, lower_ci, upper_ci FROM ml_revenue_forecasts WHERE horizon_label = '30d' ORDER BY forecast_date ASC LIMIT 30",
+        "forecast_30d": "SELECT forecast_date, model_name, predicted_revenue, lower_ci, upper_ci FROM ml_revenue_forecasts WHERE horizon_label = '30d' AND granularity = 'daily' ORDER BY forecast_date ASC LIMIT 30",
         "category_forecasts": "SELECT product_category, ROUND(SUM(predicted_revenue), 2) AS forecast_30d_revenue FROM ml_category_forecasts GROUP BY product_category ORDER BY forecast_30d_revenue DESC LIMIT 10",
         "association_rules": "SELECT level, antecedents, consequents, support, confidence, lift FROM ml_association_rules ORDER BY lift DESC LIMIT 15",
         "recommendations": "SELECT level, source_item, recommended_item, rank_order, score_type, support, confidence, lift FROM ml_product_recommendations WHERE score_type = 'association_rule' ORDER BY lift DESC LIMIT 15",

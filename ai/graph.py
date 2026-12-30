@@ -38,7 +38,7 @@ def build_analytics_graph(llm: Optional[LLMClient] = None, conn: Optional[Any] =
 
     def _after_router(state: AgentState) -> str:
         domain = state.get("domain")
-        if domain == "blocked":
+        if domain in ("blocked", "greeting", "ambiguous", "out_of_scope"):
             return "response_generator"
         if state.get("needs_sql"):
             return "sql_agent"
@@ -87,12 +87,14 @@ def ask_analytics_assistant(
     conn: Optional[Any] = None,
 ) -> AgentState:
     """Invoke the compiled LangGraph workflow for a single user turn."""
-    compiled = build_analytics_graph(llm=llm, conn=conn)
+    client = llm or LLMClient()
+    compiled = build_analytics_graph(llm=client, conn=conn)
     trimmed_history = (history or [])[-MAX_HISTORY_TURNS:]
     initial_state: AgentState = {
         "question": question,
         "history": trimmed_history,
         "workflow_steps": [],
         "data_sources": [],
+        "llm_mode": client.mode,
     }
     return compiled.invoke(initial_state)

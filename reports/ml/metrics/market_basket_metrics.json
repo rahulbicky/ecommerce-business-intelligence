@@ -12,7 +12,40 @@
   "product_association_rules": 39,
   "heldout_evaluation": {
     "heldout_baskets": 157,
-    "hit_rate_at_5": 0.0
+    "heldout_queries_all_directions": 317,
+    "rule_catalog_coverage_pct": 0.0,
+    "recommendation_availability_pct": 100.0,
+    "rule_only": {
+      "queries": 317,
+      "hit_rate_at_5_pct": 0.0,
+      "precision_at_5_pct": 0.0,
+      "recall_at_5_pct": 0.0
+    },
+    "popularity_only": {
+      "queries": 317,
+      "hit_rate_at_5_pct": 38.8,
+      "precision_at_5_pct": 7.82,
+      "recall_at_5_pct": 38.17
+    },
+    "rules_with_fallback": {
+      "queries": 317,
+      "hit_rate_at_5_pct": 38.8,
+      "precision_at_5_pct": 7.82,
+      "recall_at_5_pct": 38.17
+    },
+    "hit_rate_at_5": 38.8
+  },
+  "cross_session_evaluation": {
+    "repeat_customers_with_multi_cat": 1621,
+    "cross_session_rules_mined": 22,
+    "cross_session_rule_only": {
+      "queries": 678,
+      "hit_rate_at_5_pct": 12.83,
+      "precision_at_5_pct": 2.6,
+      "recall_at_5_pct": 11.95
+    },
+    "retained": false,
+    "reason": "Cross-session repeat customer base (3.04%) is too small to outperform order-level popularity fallback in general checkout."
   },
   "sample_recommendations": [
     {

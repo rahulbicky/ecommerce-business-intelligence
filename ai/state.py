@@ -12,7 +12,8 @@ from typing import Any, Dict, List, Optional, TypedDict
 class AgentState(TypedDict, total=False):
     question: str
     history: List[Dict[str, str]]  # [{"role": "user"|"assistant", "content": "..."}]
-    domain: str  # "sql" | "ml" | "hybrid" | "blocked"
+    domain: str  # "greeting" | "ambiguous" | "out_of_scope" | "sql" | "ml" | "hybrid" | "blocked"
+    intent: str  # detailed intent classification label
     needs_sql: bool
     needs_ml: bool
     ml_topic: Optional[str]  # "segmentation" | "forecast" | "recommendations" | "all"
@@ -30,3 +31,4 @@ class AgentState(TypedDict, total=False):
     workflow_steps: List[str]
     retry_count: int
     llm_mode: str
+    llm_calls: int

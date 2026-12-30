@@ -1,21 +1,98 @@
 {
   "usable_window": {
     "start": "2017-01-05",
-    "end": "2018-08-31",
-    "days": 604
+    "end": "2018-08-22",
+    "days": 595
   },
-  "train_range": {
-    "start": "2017-01-05",
-    "end": "2018-07-31",
-    "days": 573
-  },
-  "test_range": {
-    "start": "2018-08-01",
-    "end": "2018-08-31",
-    "days": 31
-  },
-  "best_model": "MovingAverage_7D",
+  "cutoff_justification": "2018-08-01..2018-08-24 averaged R$ 40,160.79/day, whereas 2018-08-25..2018-08-31 dropped 88.2% to R$ 4,719.61/day due to dataset wind-down. Training cutoff set to 2018-08-22.",
+  "best_model": "SARIMAX(1,1,1)(1,1,1,7)",
+  "best_weekly_model": "Naive_Weekly",
   "model_metrics": [
+    {
+      "model_name": "SARIMAX(1,1,1)(1,1,1,7)",
+      "mae": 6675.68,
+      "rmse": 8326.69,
+      "wape": 19.48,
+      "smape": 20.41,
+      "mape": null,
+      "is_best": 1
+    },
+    {
+      "model_name": "HoltWinters_7D",
+      "mae": 6985.55,
+      "rmse": 8683.48,
+      "wape": 20.54,
+      "smape": 21.76,
+      "mape": null,
+      "is_best": 0
+    },
+    {
+      "model_name": "MovingAverage_7D",
+      "mae": 7819.78,
+      "rmse": 9607.97,
+      "wape": 22.64,
+      "smape": 23.48,
+      "mape": null,
+      "is_best": 0
+    },
+    {
+      "model_name": "SeasonalNaive_7D",
+      "mae": 7775.85,
+      "rmse": 9859.84,
+      "wape": 22.8,
+      "smape": 24.18,
+      "mape": null,
+      "is_best": 0
+    },
+    {
+      "model_name": "SARIMAX_EXOG(wknd+bf)",
+      "mae": 8600.66,
+      "rmse": 10282.28,
+      "wape": 25.66,
+      "smape": 29.62,
+      "mape": null,
+      "is_best": 0
+    },
+    {
+      "model_name": "Naive",
+      "mae": 10153.18,
+      "rmse": 12433.07,
+      "wape": 29.98,
+      "smape": 32.36,
+      "mape": null,
+      "is_best": 0
+    }
+  ],
+  "weekly_metrics": [
+    {
+      "model_name": "Naive_Weekly",
+      "mae": 31729.38,
+      "rmse": 40697.08,
+      "mape": 9.8746,
+      "wape": 10.4836,
+      "smape": 10.6995,
+      "is_best": 1
+    },
+    {
+      "model_name": "SARIMA_Weekly(1,1,1)",
+      "mae": 56554.9,
+      "rmse": 62570.24,
+      "mape": 18.108,
+      "wape": 18.6861,
+      "smape": 20.2518,
+      "is_best": 0
+    },
+    {
+      "model_name": "MovingAverage_4W",
+      "mae": 87800.25,
+      "rmse": 91424.19,
+      "mape": 28.5268,
+      "wape": 29.0097,
+      "smape": 33.5393,
+      "is_best": 0
+    }
+  ],
+  "reference_aug_full_holdout": [
     {
       "model_name": "MovingAverage_7D",
       "mae": 15375.42,
@@ -53,6 +130,15 @@
       "is_best": 0
     },
     {
+      "model_name": "SARIMAX_EXOG(wknd+bf)",
+      "mae": 16052.36,
+      "rmse": 22876.58,
+      "mape": null,
+      "wape": 49.9172,
+      "smape": 54.8049,
+      "is_best": 0
+    },
+    {
       "model_name": "Naive",
       "mae": 21835.84,
       "rmse": 27765.87,
@@ -64,21 +150,46 @@
   ],
   "rolling_origin_summary": {
     "SARIMAX(1,1,1)(1,1,1,7)": {
-      "mae": 10349.75,
-      "rmse": 13416.7,
-      "wape": 31.56,
-      "smape": 34.41
+      "mae": 6675.68,
+      "rmse": 8326.69,
+      "wape": 19.48,
+      "smape": 20.41
+    },
+    "HoltWinters_7D": {
+      "mae": 6985.55,
+      "rmse": 8683.48,
+      "wape": 20.54,
+      "smape": 21.76
+    },
+    "MovingAverage_7D": {
+      "mae": 7819.78,
+      "rmse": 9607.97,
+      "wape": 22.64,
+      "smape": 23.48
     },
     "SeasonalNaive_7D": {
-      "mae": 11469.76,
-      "rmse": 14312.36,
-      "wape": 34.81,
-      "smape": 39.74
+      "mae": 7775.85,
+      "rmse": 9859.84,
+      "wape": 22.8,
+      "smape": 24.18
+    },
+    "SARIMAX_EXOG(wknd+bf)": {
+      "mae": 8600.66,
+      "rmse": 10282.28,
+      "wape": 25.66,
+      "smape": 29.62
+    },
+    "Naive": {
+      "mae": 10153.18,
+      "rmse": 12433.07,
+      "wape": 29.98,
+      "smape": 32.36
     }
   },
-  "forecast_30d_total": 141588.3,
-  "forecast_90d_total": 424764.9,
-  "limitations": "Olist spans 2016-09 to 2018-10 with sparse launch months in 2016 and an abrupt order drop after 2018-08-31. Forecasts are conditioned on the active 2017-01-05..2018-08-31 window and project post-2018-08-31 historical continuation, not current live sales.",
+  "forecast_30d_total": 929164.14,
+  "forecast_90d_total": 2721580.41,
+  "forecast_weekly_13w_total": 3655807.35,
+  "limitations": "Olist spans 2016-09 to 2018-10 with sparse launch months in 2016 and an abrupt wind-down after 2018-08-24. Forecasts demonstrate historical post-cutoff continuation, not live market predictions.",
   "charts": [
     "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\forecast_historical_trend.png",
     "C:\\Users\\hp\\OneDrive\\Desktop\\ecommerce-sql-analytics-main\\ecommerce-sql-analytics\\reports\\ml\\figures\\forecast_actual_vs_predicted.png",
