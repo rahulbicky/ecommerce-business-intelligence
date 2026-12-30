@@ -1,10 +1,17 @@
 # Environment / secrets
 .env
+frontend/.env
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
 
 # Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
 .venv/
 venv/
 

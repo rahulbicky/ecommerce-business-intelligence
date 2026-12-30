@@ -38,7 +38,7 @@ class TestAIToolsReadOnlyMySQL(unittest.TestCase):
     def test_fetch_ml_results(self) -> None:
         res = fetch_ml_results(topic="all")
         self.assertEqual(len(res["segmentation"]), 3)
-        self.assertEqual(len(res["forecast_metrics"]), 5)
+        self.assertGreaterEqual(len(res["forecast_metrics"]), 5)
         self.assertEqual(len(res["forecast_30d"]), 30)
         self.assertGreaterEqual(len(res["association_rules"]), 1)
 

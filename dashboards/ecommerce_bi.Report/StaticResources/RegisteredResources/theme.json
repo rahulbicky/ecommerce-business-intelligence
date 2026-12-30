@@ -44,99 +44,187 @@
         "background": [
           {
             "show": true,
-            "color": { "solid": { "color": "#1E293B" } },
+            "color": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            },
             "transparency": 0
           }
         ],
         "border": [
           {
             "show": true,
-            "color": { "solid": { "color": "#334155" } },
+            "color": {
+              "solid": {
+                "color": "#334155"
+              }
+            },
             "radius": 8
           }
         ],
         "title": [
           {
             "show": true,
-            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 12
           }
         ],
         "categoryAxis": [
           {
-            "labelColor": { "solid": { "color": "#CBD5E1" } },
-            "titleColor": { "solid": { "color": "#FFFFFF" } },
+            "labelColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "valueAxis": [
           {
-            "labelColor": { "solid": { "color": "#CBD5E1" } },
-            "titleColor": { "solid": { "color": "#FFFFFF" } },
-            "gridlineColor": { "solid": { "color": "#334155" } },
+            "labelColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#334155"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "legend": [
           {
-            "labelColor": { "solid": { "color": "#E2E8F0" } },
+            "labelColor": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "labels": [
           {
-            "color": { "solid": { "color": "#FFFFFF" } },
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
             "fontFamily": "Segoe UI"
           }
         ],
         "categoryLabels": [
           {
-            "color": { "solid": { "color": "#94A3B8" } },
+            "color": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "columnHeaders": [
           {
-            "fontColor": { "solid": { "color": "#FFFFFF" } },
-            "backColor": { "solid": { "color": "#0F172A" } },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "rowHeaders": [
           {
-            "fontColor": { "solid": { "color": "#E2E8F0" } },
-            "backColor": { "solid": { "color": "#1E293B" } },
+            "fontColor": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "values": [
           {
-            "fontColorPrimary": { "solid": { "color": "#E2E8F0" } },
-            "backColorPrimary": { "solid": { "color": "#1E293B" } },
-            "fontColorSecondary": { "solid": { "color": "#E2E8F0" } },
-            "backColorSecondary": { "solid": { "color": "#0F172A" } },
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "header": [
           {
-            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
         "items": [
           {
-            "fontColor": { "solid": { "color": "#E2E8F0" } },
-            "background": { "solid": { "color": "#0F172A" } },
+            "fontColor": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
             "fontFamily": "Segoe UI",
             "fontSize": 10
           }
@@ -147,13 +235,21 @@
       "*": {
         "background": [
           {
-            "color": { "solid": { "color": "#0F172A" } },
+            "color": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
             "transparency": 0
           }
         ],
         "outspace": [
           {
-            "color": { "solid": { "color": "#0F172A" } }
+            "color": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            }
           }
         ]
       }

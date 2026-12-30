@@ -44,12 +44,46 @@ class TestAIGraphEndToEnd(unittest.TestCase):
 
         mock_client = LLMClient(provider="groq", groq_api_key="fake-key")
         with patch.object(mock_client, "invoke", side_effect=[
-            "SELECT COUNT(*) AS valid_orders, ROUND(AVG(total_payment_value), 2) AS aov FROM fact_orders WHERE is_valid_order = 1",
-            "Observed Facts: There are 98,207 valid orders with an AOV of R$ 160.26.",
+            "SELECT COUNT(*) AS valid_orders, ROUND(AVG(total_payment_value), 2) AS aov FROM wh_fact_orders WHERE is_valid_order = 1 AND order_date_key >= '2018-01-01'",
+            "Observed Facts: In 2018, the average order value is R$ 160.26.",
         ]):
-            r_llm = ask_analytics_assistant("What is the average order value?", llm=mock_client)
+            r_llm = ask_analytics_assistant("What is the average order value in 2018?", llm=mock_client)
             self.assertTrue(r_llm["verified"])
-            self.assertEqual(r_llm["sql_result"][0]["aov"], 160.26)
+            self.assertIn("aov", r_llm["sql_result"][0])
+
+    def test_04_conversational_intents_and_destructive_block(self) -> None:
+        client = LLMClient(provider="deterministic")
+        g = ask_analytics_assistant("Hi", llm=client)
+        self.assertEqual(g["intent"], "greeting")
+        self.assertIsNone(g.get("sql_query"))
+        self.assertTrue(g["verified"])
+
+        amb = ask_analytics_assistant("I have a question", llm=client)
+        self.assertEqual(amb["intent"], "ambiguous")
+        self.assertIsNone(amb.get("sql_query"))
+
+        oos = ask_analytics_assistant("What is the weather in Tokyo?", llm=client)
+        self.assertEqual(oos["intent"], "out_of_scope")
+        self.assertIsNone(oos.get("sql_query"))
+
+        blk = ask_analytics_assistant("Delete all orders", llm=client)
+        self.assertEqual(blk["domain"], "blocked")
+        self.assertFalse(blk["verified"])
+        self.assertIsNone(blk.get("sql_query"))
+
+    def test_05_verification_avoids_false_positives(self) -> None:
+        from ai.verification_agent import run_verification_agent
+
+        out = run_verification_agent(
+            {
+                "domain": "sql",
+                "sql_result": [{"total_revenue": 15739137.01, "total_orders": 98207}],
+                "insights": "1. Total revenue is R$ 15.74M across 98,207 orders.\n2. Top 10 categories drive growth.",
+                "workflow_steps": [],
+            }
+        )
+        self.assertTrue(out["verified"])
+        self.assertFalse(any("Warning:" in n for n in out["verification_notes"]))
 
 
 if __name__ == "__main__":

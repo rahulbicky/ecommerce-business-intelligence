@@ -26,5 +26,17 @@ GRANT SELECT ON ecommerce.ml_category_forecasts        TO 'ecommerce_readonly'@'
 GRANT SELECT ON ecommerce.ml_frequent_itemsets         TO 'ecommerce_readonly'@'localhost';
 GRANT SELECT ON ecommerce.ml_association_rules         TO 'ecommerce_readonly'@'localhost';
 GRANT SELECT ON ecommerce.ml_product_recommendations   TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_refresh_metadata          TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_dim_customers             TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_dim_date                  TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_dim_products              TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_dim_sellers               TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_fact_orders               TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_fact_order_items          TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_rfm_customers             TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_cohort_retention          TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_agg_executive_summary     TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_agg_category_summary      TO 'ecommerce_readonly'@'localhost';
+GRANT SELECT ON ecommerce.wh_agg_seller_summary        TO 'ecommerce_readonly'@'localhost';
 
 FLUSH PRIVILEGES;

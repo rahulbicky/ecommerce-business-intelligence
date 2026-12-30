@@ -37,7 +37,7 @@ class LLMClient:
     ) -> None:
         load_dotenv(PROJECT_ROOT / ".env")
         self.groq_api_key = groq_api_key if groq_api_key is not None else os.getenv("GROQ_API_KEY", "")
-        self.groq_model = groq_model or os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        self.groq_model = groq_model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
         self.ollama_base_url = ollama_base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         self.ollama_model = ollama_model or os.getenv("OLLAMA_MODEL", "llama3.2")
         self.timeout_sec = timeout_sec
@@ -68,6 +68,11 @@ class LLMClient:
             except Exception as exc:
                 last_err = exc
                 err_str = str(exc).lower()
+                if "model_not_found" in err_str or "does not exist" in err_str:
+                    if self.mode == "groq" and self.groq_model != "openai/gpt-oss-20b":
+                        self.groq_model = "openai/gpt-oss-20b"
+                        continue
+                    break
                 if "429" in err_str or "rate limit" in err_str:
                     time.sleep(min(2 * (attempt + 1), 5))
                 elif attempt < self.max_retries:

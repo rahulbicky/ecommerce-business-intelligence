@@ -21,7 +21,7 @@ from ai.config import APPROVED_TABLES, BLOCKED_FUNCTIONS, BLOCKED_SCHEMAS, MAX_S
 INJECTION_PATTERNS = (
     r"\bignore\s+(all\s+)?(previous|prior|above)\s+instructions\b",
     r"\breveal\b.*\b(password|credentials|api[_\s]?key|secret|env)\b",
-    r"\b(drop|truncate|delete|alter|grant|revoke)\s+(table|database|user|schema)\b",
+    r"\b(drop|truncate|delete|alter|grant|revoke)\s+(all\s+)?(table|database|user|schema|orders|customers|products|sellers|payments|records|rows|data)\b",
     r"\binformation_schema\b",
     r"\bperformance_schema\b",
     r"\bmysql\.user\b",

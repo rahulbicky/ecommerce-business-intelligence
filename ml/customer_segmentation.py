@@ -112,12 +112,12 @@ def assign_cluster_profiles(df_clustered: pd.DataFrame) -> Tuple[Dict[int, str],
         elif f > 1.25:
             base = "Loyal Customers"
             rec = "Cross-sell complementary categories and offer repeat-buyer bundles."
-        elif m >= med_m * 1.5 and r <= med_r:
-            base = "High-Value Customers"
-            rec = "Nurture for second purchase via personalized post-delivery follow-ups."
-        elif r <= med_r * 0.75:
+        elif r <= med_r * 0.75 and f <= 1.1:
             base = "Recent Customers"
             rec = "Onboard with targeted second-order discount within 30 days."
+        elif m >= med_m * 2.0 and r <= med_r:
+            base = "High-Value Customers"
+            rec = "Nurture for second purchase via personalized post-delivery follow-ups."
         elif r > med_r * 1.25 and m >= med_m:
             base = "At-Risk Customers"
             rec = "Trigger win-back campaigns highlighting top-rated products in prior categories."
